@@ -36,7 +36,8 @@
  #include <stdio.h>
  #include <stdarg.h>
  #include <esp_timer.h>
- 
+ #include <sys/time.h>
+
  /* constant definitions */
  #define UUID_RANDOM_SIZE    4
  #define UUID_BUFFER_SIZE    37
@@ -117,10 +118,28 @@
  
      // Apply RFC-4122 version and variant bits
      if (uuid_mode == UUID_MODE_VARIANT4) {
-         ar[1] = (ar[1] & 0xFFF0FFFF) | 0x00040000; // Version 4
-         ar[2] = (ar[2] & 0x3FFFFFFF) | 0x80000000; // Variant 10xx
+         ar[1] = (ar[1] & 0xFF0FFFFF) | 0x00400000; // Version 4
+         ar[2] = (ar[2] & 0xFFFFFF3F) | 0x00000080; // Variant 10xx
      }
- 
+
+    // Apply Unix timestamp on 48-bits, RFC-9562 version and variant bits
+     if (uuid_mode == UUID_MODE_VARIANT7){
+        /* Get timestamp UNIX on 48 bits */
+        struct timeval tv;
+        gettimeofday(&tv, NULL);
+        uint64_t unix_ts_ms = (uint64_t) (tv.tv_sec * 1000ULL) + (tv.tv_usec / 1000ULL);
+        /* Chunk of timestamp for manipulation */
+        char t1 = unix_ts_ms >> 40;
+        char t2 = unix_ts_ms >> 32;
+        char t3 = unix_ts_ms >> 24;
+        char t4 = unix_ts_ms >> 16;
+        char t5 = unix_ts_ms >> 8;
+        char t6 = unix_ts_ms;
+        ar[0] = (ar[0] & 0x00000000) | ((t1)) | (t2) << 8 | (t3) << 16 | (t4) << 24;
+        ar[1] = (ar[1] & 0xFF0F0000) | (0x00700000 | ((t5)) | (t6) << 8);       // Version 7
+        ar[2] = (ar[2] & 0xFFFFFF3F) | 0x00000080;                              // Variant 10xx
+     }
+
      // Build the UUID string
      int j = 0;
      for (int i = 0; i < 16; i++) {
