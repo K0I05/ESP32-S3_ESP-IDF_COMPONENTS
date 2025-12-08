@@ -118,8 +118,8 @@
  
      // Apply RFC-4122 version and variant bits
      if (uuid_mode == UUID_MODE_VARIANT4) {
-         ar[1] = (ar[1] & 0xFFF0FFFF) | 0x00040000; // Version 4
-         ar[2] = (ar[2] & 0x3FFFFFFF) | 0x80000000; // Variant 10xx
+         ar[1] = (ar[1] & 0xFF0FFFFF) | 0x00400000; // Version 4
+         ar[2] = (ar[2] & 0xFFFFFF3F) | 0x00000080; // Variant 10xx
      }
 
     // Apply Unix timestamp on 48-bits, RFC-9562 version and variant bits
