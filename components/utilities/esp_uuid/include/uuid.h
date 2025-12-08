@@ -49,6 +49,7 @@ extern "C" {
 typedef enum uuid_modes_e {
     UUID_MODE_VARIANT4 = 0,  /*!< Variant-4 UUID */
     UUID_MODE_RANDOM   = 1,  /*!< Random UUID */
+    UUID_MODE_VARIANT7 = 2,  /*!< Variant-7 UUID */
 } uuid_modes_t;
 
 /**
