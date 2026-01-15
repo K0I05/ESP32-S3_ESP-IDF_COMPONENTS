@@ -123,8 +123,8 @@ void i2c0_mpu6050_task( void *pvParameters ) {
             ESP_LOGI(APP_TAG, "Gyroscope Y-Axis:     %f°/sec", gyro_data.y_axis);
             ESP_LOGI(APP_TAG, "Gyroscope Z-Axis:     %f°/sec", gyro_data.z_axis);
             ESP_LOGI(APP_TAG, "Temperature:          %f°C", temperature);
-            ESP_LOGI(APP_TAG, "Pitch Angle:          %f°", pitch);
-            ESP_LOGI(APP_TAG, "Roll Angle:           %f°", roll);
+            ESP_LOGI(APP_TAG, "Pitch Angle:          %f rad", pitch);
+            ESP_LOGI(APP_TAG, "Roll Angle:           %f rad", roll);
         }
         //
         ESP_LOGI(APP_TAG, "######################## MPU6050 - END ###########################");
